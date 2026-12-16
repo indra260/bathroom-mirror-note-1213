@@ -1,24 +1,24 @@
 """Bathroom Mirror Note — one deterministic line for the make.fun bounty.
 
-Writes a single short note to /output/entry.txt: the note explains its
-own existence on the mirror. A romantic lipstick attempt, like in the
-movies, came out looking like a ransom note, so the sticky-note version
-delivers the same message instead, with the warmth landing in the final
-clause. No randomness, no network, no dependencies — every run produces
-byte-identical output, comfortably inside the competition's 1-140
-character gate.
+The note is an act of service small enough to be real: somebody moved
+their partner's toothbrush into the good cup, the one without the chip,
+and after eleven years that counts, deadpan, as a vow renewal. The
+warmth is proved by the gesture before the final clause names it, and
+the twist lands in the last three words with nothing after them.
+
+Writes the line to /output/entry.txt (the harness path) and prints it.
+No randomness, no network, no dependencies: every run is byte-identical
+and comfortably inside the competition's 1-140 character gate.
 """
 
 import os
 
 NOTE = (
-    "Tried lipstick on the mirror like the movies. "
-    "Looked like a ransom note. "
-    "Sticky version: you're loved."
+    "I put your toothbrush in the good cup, the unchipped one. "
+    "After 11 years, that's basically a vow renewal."
 )
 
-
-LIMIT = 140  # gate: UTF-8 text of 1 to 140 characters
+LIMIT = 140  # gate: UTF-8 text of 1 to 140 characters, one line
 
 
 def validate(text: str) -> None:
@@ -30,11 +30,11 @@ def validate(text: str) -> None:
     if not 1 <= len(text) <= LIMIT:
         raise ValueError(f"{len(text)} chars, gate allows 1-{LIMIT}")
     text.encode("utf-8")
-    for beat in ("lipstick on the mirror", "ransom note"):
+    for beat in ("toothbrush in the good cup", "unchipped", "11 years"):
         if beat not in text:
             raise ValueError(f"note lost its beat: {beat}")
-    if not text.endswith("Sticky version: you're loved."):
-        raise ValueError("the warmth must land in the final clause")
+    if not text.endswith("basically a vow renewal."):
+        raise ValueError("the twist must land in the final clause")
 
 
 def main() -> None:
@@ -47,6 +47,7 @@ def main() -> None:
         os.makedirs(directory, exist_ok=True)
     with open(target, "w", encoding="utf-8", newline="\n") as f:
         f.write(NOTE + "\n")
+    print(NOTE)
 
 
 if __name__ == "__main__":
